@@ -66,3 +66,11 @@ def run_torch_add(device, size=1024):
 
 run_torch_matmul(device)
 run_torch_add(device)
+
+try:
+    import torch
+    print(torch.__version__)
+    print(torch.version.cuda)
+    print(torch.backends.cudnn.version())
+except ImportError:
+    print("PyTorch not installed -> skipping version info")
