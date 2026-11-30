@@ -28,3 +28,41 @@ def get_device():
 
 
 device = get_device()
+
+
+def _run_torch_op(device, op_name, op_fn, size=1024):
+    """Create two random tensors on `device` and benchmark `op_fn(a, b)`."""
+    try:
+        import time
+        import torch
+    except ImportError:
+        print(f"PyTorch not installed -> skipping {op_name}")
+        return None
+
+    a = torch.randn((size, size), device=device)
+    b = torch.randn((size, size), device=device)
+
+    if device == "cuda":
+        torch.cuda.synchronize()
+    start = time.perf_counter()
+    c = op_fn(torch, a, b)
+    if device == "cuda":
+        torch.cuda.synchronize()
+    elapsed_ms = (time.perf_counter() - start) * 1000
+
+    print(f"{op_name} {size}x{size} on {c.device}: mean={c.mean().item():.4f}, time={elapsed_ms:.2f} ms")
+    return c
+
+
+def run_torch_matmul(device, size=1024):
+    """Create two random tensors on `device` and run matrix multiplication."""
+    return _run_torch_op(device, "Matmul", lambda torch, a, b: torch.matmul(a, b), size=size)
+
+
+def run_torch_add(device, size=1024):
+    """Create two random tensors on `device` and run element-wise addition."""
+    return _run_torch_op(device, "Add", lambda torch, a, b: torch.add(a, b), size=size)
+
+
+run_torch_matmul(device)
+run_torch_add(device)
