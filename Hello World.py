@@ -1,3 +1,5 @@
+import torch
+
 print ("Hello World , 123")
 
 print ("7890")
@@ -28,3 +30,15 @@ def get_device():
 
 
 device = get_device()
+
+
+print(f"Using device: {device}")
+print(f"torch version: {torch.__version__}")
+print(f"CUDA version: {torch.version.cuda}")
+print(f"cuDNN version: {torch.backends.cudnn.version()}")
+print(f"cuDNN enabled: {torch.backends.cudnn.enabled}")
+print(f"cuDNN deterministic: {torch.backends.cudnn.deterministic}")
+print(f"cuDNN benchmark: {torch.backends.cudnn.benchmark}")
+print(f"cuDNN version: {torch.backends.cudnn.version()}")
+print(f"cuDNN enabled: {torch.backends.cudnn.enabled}")
+print(f"cuDNN deterministic: {torch.backends.cudnn.deterministic}")
