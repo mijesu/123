@@ -65,4 +65,7 @@ except ImportError:
 
     print("Hello, World! This is a simple Python script that checks for GPU availability using PyTorch and performs basic tensor operations (matrix multiplication and addition) on the specified device (CPU or GPU). It also prints out relevant version information for PyTorch and CUDA/cuDNN if available." \
     "")
-    
+
+    print("If you have a compatible GPU and CUDA installed, the script will automatically use the GPU for computations. Otherwise, it will fall back to CPU mode.")
+    print("You can modify the size of the tensors by changing the 'size' parameter in the 'run_torch_matmul' and 'run_torch_add' function calls.")
+
