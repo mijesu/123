@@ -79,6 +79,12 @@ try:
 except ImportError:
     print("PyTorch not installed -> skipping version info")
 
-print("Hello World , 123")
+print("ABCD")
 
-print("7890")
+print("IJKL")
+
+PRINT("Hello World , 123")
+
+PRINT("7890")
+
+print("ABCD")
