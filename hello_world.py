@@ -1,18 +1,3 @@
-print ("Hello World , 123")
-
-print ("7890")
-
-print ("ABCD")
-
-print ("IJKL")
-
-
-arr = [[i * 9 + j + 1 for j in range(9)] for i in range(9)]
-for row in arr:
-    print(" ".join(f"{n:2}" for n in row))
-
-
-
 def get_device():
     """Return 'cuda' if a GPU is usable, otherwise 'cpu'."""
     try:
@@ -80,16 +65,6 @@ except ImportError:
     print("PyTorch not installed -> skipping version info")
 
 
-print("Hello World , 123")
-
-
 arr = [[i * 9 + j + 1 for j in range(10)] for i in range(10)]
 for row in arr:
     print(" ".join(f"{n:2}" for n in row))
-
-print("123")
-
-print("456")
-
-print("789")
-
