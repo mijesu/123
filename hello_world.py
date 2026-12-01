@@ -62,3 +62,7 @@ try:
     print(f"cuDNN benchmark: {torch.backends.cudnn.benchmark}")
 except ImportError:
     print("PyTorch not installed -> skipping version info")
+
+    print("Hello, World! This is a simple Python script that checks for GPU availability using PyTorch and performs basic tensor operations (matrix multiplication and addition) on the specified device (CPU or GPU). It also prints out relevant version information for PyTorch and CUDA/cuDNN if available." \
+    "")
+    
