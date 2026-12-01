@@ -62,6 +62,3 @@ try:
     print(f"cuDNN benchmark: {torch.backends.cudnn.benchmark}")
 except ImportError:
     print("PyTorch not installed -> skipping version info")
-
-    print("torch version: N/A")
-    print("CUDA version: N/A")
