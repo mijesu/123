@@ -87,3 +87,9 @@ arr = [[i * 9 + j + 1 for j in range(10)] for i in range(10)]
 for row in arr:
     print(" ".join(f"{n:2}" for n in row))
 
+print("123")
+
+print("456")
+
+print("789")
+
