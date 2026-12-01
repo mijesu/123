@@ -39,3 +39,7 @@ print(f"cuDNN version: {torch.backends.cudnn.version()}")
 print(f"cuDNN enabled: {torch.backends.cudnn.enabled}")
 print(f"cuDNN deterministic: {torch.backends.cudnn.deterministic}")
 print(f"cuDNN benchmark: {torch.backends.cudnn.benchmark}")
+
+
+print(f"torch.backends.mps.is_available(): {torch.backends.mps.is_available()}")
+print(f"torch.backends.mps.is_built(): {torch.backends.mps.is_built()}")
