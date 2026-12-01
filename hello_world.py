@@ -21,7 +21,7 @@ def get_device():
         print("PyTorch not installed -> CPU mode")
         return "cpu"
     if torch.cuda.is_available():
-        print(f"GPU mode: {torch.cuda.get_device_name(0)} (torch {torch.__version__}, CUDA {torch.version.cuda})")
+        print(f"GPU mode: {torch.cuda.get_device_name(0)} (torch {torch.__version__}, CUDA {torch.cuda})")
         return "cuda"
     print(f"CPU mode (torch {torch.__version__} has no CUDA support)")
     return "cpu"
@@ -53,16 +53,13 @@ def _run_torch_op(device, op_name, op_fn, size=1024):
     print(f"{op_name} {size}x{size} on {c.device}: mean={c.mean().item():.4f}, time={elapsed_ms:.2f} ms")
     return c
 
-
 def run_torch_matmul(device, size=1024):
     """Create two random tensors on `device` and run matrix multiplication."""
     return _run_torch_op(device, "Matmul", lambda torch, a, b: torch.matmul(a, b), size=size)
 
-
 def run_torch_add(device, size=1024):
     """Create two random tensors on `device` and run element-wise addition."""
     return _run_torch_op(device, "Add", lambda torch, a, b: torch.add(a, b), size=size)
-
 
 run_torch_matmul(device)
 run_torch_add(device)
@@ -70,7 +67,6 @@ run_torch_add(device)
 try:
     import torch
     print(torch.__version__)
-    print(torch.version.cuda)
-    print(torch.backends.cudnn.version())
+    print(torch.backends.cudnn.version)
 except ImportError:
     print("PyTorch not installed -> skipping version info")
