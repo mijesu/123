@@ -11,7 +11,6 @@ def get_device():
     print(f"CPU mode (torch {torch.__version__} has no CUDA support)")
     return "cpu"
 
-
 device = get_device()
 print(f"Using device: {device}")
 
@@ -63,8 +62,3 @@ try:
     print(f"cuDNN benchmark: {torch.backends.cudnn.benchmark}")
 except ImportError:
     print("PyTorch not installed -> skipping version info")
-
-
-arr = [[i * 9 + j + 1 for j in range(10)] for i in range(10)]
-for row in arr:
-    print(" ".join(f"{n:2}" for n in row))
